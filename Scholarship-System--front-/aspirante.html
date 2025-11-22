@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Aspirantes - Sistema de Becas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="mobile-menu-toggle" id="mobileMenuToggleAspirant">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1 class="logo">Portal de Aspirantes</h1>
+        </div>
+        <div class="header-right">
+            <button class="btn-icon" title="Notificaciones">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 6.5a5 5 0 1 0-10 0c0 5-2 7-2 7h14s-2-2-2-7zM11.5 17a1.5 1.5 0 0 1-3 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span class="badge">1</span>
+            </button>
+            <div class="user-menu">
+                
+                <span class="user-name">María García</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebarAspirant">
+            <nav class="nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Principal</span>
+                    <a href="#" class="nav-item active" data-view="aspirant-dashboard">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Mi Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Solicitudes</span>
+                    <a href="#" class="nav-item" data-view="aspirant-convocatorias">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M6 2h8l4 4v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h3z" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Convocatorias</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="aspirant-solicitar">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Solicitar Beca</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="aspirant-mis-solicitudes">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Mis Solicitudes</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="aspirant-resultados">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Resultados</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="aspirant-apelacion">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M12 2l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4l2-4z" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Apelación</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Mi Información</span>
+                    <a href="#" class="nav-item" data-view="aspirant-documentos">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 4h12v3H4zM4 7v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Mis Documentos</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="aspirant-perfil">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M3 17v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Mi Perfil</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="aspirant-ayuda">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M10 14h.01M10 6v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Ayuda</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Aspirant Dashboard View -->
+            <div id="aspirant-dashboard-view" class="view active">
+                <div class="view-header">
+                    <div>
+                        <h2>Bienvenida, María García</h2>
+                        <p class="text-muted">Estado de tu solicitud de beca</p>
+                    </div>
+                </div>
+
+                <!-- Status Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Solicitudes Activas</div>
+                            <div class="stat-value">1</div>
+                            <div class="stat-change">En evaluación</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 2h8l4 4v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h3z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Documentos</div>
+                            <div class="stat-value">7/10</div>
+                            <div class="stat-change">3 pendientes</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M17 10a7 7 0 1 1-2-4.9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Estado de Solicitud</div>
+                            <div class="stat-value">Evaluando</div>
+                            <div class="stat-change positive">En análisis socioeconómico</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Próxima Etapa</div>
+                            <div class="stat-value">Comité</div>
+                            <div class="stat-change">Semana 4 Abr</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Acciones Rápidas</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="quick-actions-grid">
+                            <button class="quick-action-card">
+                                <div class="quick-action-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <h4>Nueva Solicitud</h4>
+                                <p>Solicita otra beca</p>
+                            </button>
+
+                            <button class="quick-action-card">
+                                <div class="quick-action-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M4 4h12v3H4z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <h4>Subir Documentos</h4>
+                                <p>Completa tu expediente</p>
+                            </button>
+
+                            <button class="quick-action-card">
+                                <div class="quick-action-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <h4>Ver Resultados</h4>
+                                <p>Consulta tu estado</p>
+                            </button>
+
+                            <button class="quick-action-card">
+                                <div class="quick-action-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <h4>Ver Convocatorias</h4>
+                                <p>Explora más becas</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Current Application Status -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Mi Solicitud Actual</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="current-application">
+                                <div class="app-header">
+                                    <h4>Beca Académica 2024-1</h4>
+                                    <span class="badge badge-info">En Evaluación</span>
+                                </div>
+                                <div class="app-timeline">
+                                    <div class="app-step completed">
+                                        <div class="step-icon">✓</div>
+                                        <div class="step-text">
+                                            <div class="step-name">Solicitud Recibida</div>
+                                            <div class="step-date">15 Ene 2024</div>
+                                        </div>
+                                    </div>
+                                    <div class="app-step completed">
+                                        <div class="step-icon">✓</div>
+                                        <div class="step-text">
+                                            <div class="step-name">Revisión Administrativa</div>
+                                            <div class="step-date">18 Ene 2024</div>
+                                        </div>
+                                    </div>
+                                    <div class="app-step active">
+                                        <div class="step-icon">⟳</div>
+                                        <div class="step-text">
+                                            <div class="step-name">Análisis Socioeconómico</div>
+                                            <div class="step-date">En proceso...</div>
+                                        </div>
+                                    </div>
+                                    <div class="app-step">
+                                        <div class="step-icon">○</div>
+                                        <div class="step-text">
+                                            <div class="step-name">Evaluación Académica</div>
+                                            <div class="step-date">Próximo</div>
+                                        </div>
+                                    </div>
+                                    <div class="app-step">
+                                        <div class="step-icon">○</div>
+                                        <div class="step-text">
+                                            <div class="step-name">Comité de Becas</div>
+                                            <div class="step-date">Próximo</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Notificaciones</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="notifications-list">
+                                <div class="notification-item unread">
+                                    <div class="notification-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">📝</div>
+                                    <div class="notification-content">
+                                        <h4>Solicitud en Análisis</h4>
+                                        <p>Tu solicitud está siendo analizada socioeconómicamente</p>
+                                        <span class="notification-time">Hace 3 horas</span>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">⚠</div>
+                                    <div class="notification-content">
+                                        <h4>Documentos Pendientes</h4>
+                                        <p>Faltan 3 documentos. Sube antes del 31 Ene 2024</p>
+                                        <span class="notification-time">Hace 2 días</span>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">📢</div>
+                                    <div class="notification-content">
+                                        <h4>Nueva Convocatoria</h4>
+                                        <p>Se abre nueva convocatoria de becas deportivas</p>
+                                        <span class="notification-time">Hace 5 días</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process Timeline -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Cronograma del Proceso</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Convocatoria Abierta</h4>
+                                    <p>15 Ene - 31 Ene 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Revisión Administrativa</h4>
+                                    <p>01 Feb - 05 Feb 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item active">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Análisis Socioeconómico</h4>
+                                    <p>06 Feb - 15 Feb 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Evaluación Académica</h4>
+                                    <p>16 Feb - 20 Feb 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Sesión del Comité</h4>
+                                    <p>21 Feb 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Comunicación de Resultados</h4>
+                                    <p>22 Feb - 24 Feb 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Convocatorias View (same as student) -->
+            <div id="aspirant-convocatorias-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Convocatorias Disponibles</h2>
+                        <p class="text-muted">Explora las becas disponibles y sus requisitos</p>
+                    </div>
+                </div>
+
+                <div class="filters-bar">
+                    <select class="select">
+                        <option value="">Todos los tipos</option>
+                        <option value="academica">Académica</option>
+                        <option value="socioeconomica">Socioeconómica</option>
+                        <option value="deportiva">Deportiva</option>
+                        <option value="cultural">Cultural</option>
+                    </select>
+                    <select class="select">
+                        <option value="">Todas las fechas</option>
+                        <option value="activas">Activas</option>
+                        <option value="proximas">Próximas</option>
+                    </select>
+                    <button class="btn btn-primary">Aplicar Filtros</button>
+                </div>
+
+                <div class="convocatorias-student-grid">
+                    <div class="convocatoria-student-card">
+                        <div class="convocatoria-badge badge-success">Activa</div>
+                        <h3>Becas Académicas 2024-1</h3>
+                        <p class="convocatoria-description">Beca para estudiantes con excelencia académica. Cubre del 50% al 100% de la colegiatura.</p>
+                        <div class="convocatoria-details">
+                            <div class="detail-item">
+                                <span class="detail-icon">📅</span>
+                                <div>
+                                    <div class="detail-label">Fecha límite</div>
+                                    <div class="detail-value">31 Ene 2024</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">📊</span>
+                                <div>
+                                    <div class="detail-label">Promedio mínimo</div>
+                                    <div class="detail-value">8.5</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">💰</span>
+                                <div>
+                                    <div class="detail-label">Cobertura</div>
+                                    <div class="detail-value">50% - 100%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="convocatoria-actions">
+                            <button class="btn btn-primary btn-block">Solicitar Ahora</button>
+                            <button class="btn btn-secondary btn-block">Ver Requisitos</button>
+                        </div>
+                    </div>
+
+                    <div class="convocatoria-student-card">
+                        <div class="convocatoria-badge badge-success">Activa</div>
+                        <h3>Becas Socioeconómicas 2024-1</h3>
+                        <p class="convocatoria-description">Apoyo económico para estudiantes en situación de vulnerabilidad. Requiere estudio socioeconómico.</p>
+                        <div class="convocatoria-details">
+                            <div class="detail-item">
+                                <span class="detail-icon">📅</span>
+                                <div>
+                                    <div class="detail-label">Fecha límite</div>
+                                    <div class="detail-value">31 Ene 2024</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">📊</span>
+                                <div>
+                                    <div class="detail-label">Promedio mínimo</div>
+                                    <div class="detail-value">7.5</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">💰</span>
+                                <div>
+                                    <div class="detail-label">Cobertura</div>
+                                    <div class="detail-value">25% - 100%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="convocatoria-actions">
+                            <button class="btn btn-primary btn-block">Solicitar Ahora</button>
+                            <button class="btn btn-secondary btn-block">Ver Requisitos</button>
+                        </div>
+                    </div>
+
+                    <div class="convocatoria-student-card">
+                        <div class="convocatoria-badge badge-info">Próximamente</div>
+                        <h3>Becas Deportivas 2024-2</h3>
+                        <p class="convocatoria-description">Para estudiantes destacados en disciplinas deportivas que representen a la universidad.</p>
+                        <div class="convocatoria-details">
+                            <div class="detail-item">
+                                <span class="detail-icon">📅</span>
+                                <div>
+                                    <div class="detail-label">Apertura</div>
+                                    <div class="detail-value">01 Feb 2024</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">📊</span>
+                                <div>
+                                    <div class="detail-label">Promedio mínimo</div>
+                                    <div class="detail-value">7.5</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">💰</span>
+                                <div>
+                                    <div class="detail-label">Cobertura</div>
+                                    <div class="detail-value">30% - 75%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="convocatoria-actions">
+                            <button class="btn btn-secondary btn-block" disabled>Próximamente</button>
+                            <button class="btn btn-secondary btn-block">Ver Requisitos</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solicitar Beca View -->
+            <div id="aspirant-solicitar-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Solicitar Beca</h2>
+                        <p class="text-muted">Completa el formulario para aplicar a una beca</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <form class="scholarship-form">
+                            <div class="form-section">
+                                <h3>Documentos Requeridos</h3>
+                                <div class="upload-list">
+                                    <div class="upload-item">
+                                        <div class="upload-info">
+                                            <span class="upload-icon">📄</span>
+                                            <div>
+                                                <div class="upload-name">Identificación Oficial</div>
+                                                <div class="upload-description">INE, Pasaporte o Cédula</div>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-secondary btn-sm">Subir Archivo</button>
+                                    </div>
+                                    <div class="upload-item">
+                                        <div class="upload-info">
+                                            <span class="upload-icon">📄</span>
+                                            <div>
+                                                <div class="upload-name">Constancia de Estudios</div>
+                                                <div class="upload-description">Emitida por la universidad</div>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-secondary btn-sm">Subir Archivo</button>
+                                    </div>
+                                    <div class="upload-item">
+                                        <div class="upload-info">
+                                            <span class="upload-icon">📄</span>
+                                            <div>
+                                                <div class="upload-name">Historial Académico</div>
+                                                <div class="upload-description">Kardex oficial</div>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-secondary btn-sm">Subir Archivo</button>
+                                    </div>
+                                    <div class="upload-item">
+                                        <div class="upload-info">
+                                            <span class="upload-icon">📄</span>
+                                            <div>
+                                                <div class="upload-name">Comprobante de Ingresos</div>
+                                                <div class="upload-description">Últimos 3 meses</div>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-secondary btn-sm">Subir Archivo</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary">Guardar Borrador</button>
+                                <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mis Solicitudes View -->
+            <div id="aspirant-mis-solicitudes-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Mis Solicitudes</h2>
+                        <p class="text-muted"></p>
+                    </div>
+                </div>
+
+                <div class="solicitudes-list">
+                    
+                </div>
+            </div>
+
+            <div id="aspirant-resultados-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Resultados de Solicitudes</h2>
+                        <p class="text-muted"></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="results-list">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="aspirant-apelacion-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Solicitud de Apelación</h2>
+                        <p class="text-muted"></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>¿Qué es una Apelación?</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-section">
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Solicitudes de Apelación</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="appeals-list">
+                            
+                        </div>
+
+                        
+                        <div style="margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--border-color);">
+                            <h4 style="margin-bottom: 20px;"></h4>
+                            <form class="appeal-form">
+                                <div class="form-section">
+                                    
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary">Cancelar</button>
+                                    <button type="submit" class="btn btn-primary">Enviar Apelación</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="aspirant-documentos-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Mis Documentos</h2>
+                        <p class="text-muted"></p>
+                    </div>
+                    <button class="btn btn-primary">Subir Documento</button>
+                </div>
+
+                <div class="stats-grid">
+                    
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Documentos Requeridos</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="documents-list">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mi Perfil View -->
+            <div id="aspirant-perfil-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Mi Perfil</h2>
+                        <p class="text-muted">Información personal y académica</p>
+                    </div>
+                    <button class="btn btn-primary">Editar Perfil</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Información Personal</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="profile-section">
+                            <div class="profile-info">
+                                <div class="info-row">
+                                    <span class="label">Nombre Completo:</span>
+                                    <span class="value">María García Hernández</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="label">Correo Electrónico:</span>
+                                    <span class="value">maria.garcia@email.com</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="label">Teléfono:</span>
+                                    <span class="value">(555) 876-5432</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="label">Dirección:</span>
+                                    <span class="value">Av. Secundaria #456, Col. Centro, Ciudad, CP 54321</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Información Académica</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="profile-info">
+                            <div class="info-row">
+                                <span class="label">Carrera:</span>
+                                <span class="value">Administración de Empresas</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Semestre Actual:</span>
+                                <span class="value">3er Semestre</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Promedio General:</span>
+                                <span class="value">8.5</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Créditos Cursados:</span>
+                                <span class="value">95 de 300</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="aspirant-ayuda-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Ayuda y Soporte</h2>
+                        <p class="text-muted">Preguntas frecuentes y contacto</p>
+                    </div>
+                    <button class="btn btn-primary">Contactar Soporte</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Preguntas Frecuentes</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>¿Cómo solicito una beca?</h4>
+                                    <button class="faq-toggle">+</button>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Para solicitar una beca como aspirante:</p>
+                                    <ol>
+                                        <li>Revisa las convocatorias disponibles</li>
+                                        <li>Verifica que cumples con los requisitos</li>
+                                        <li>Completa el formulario de solicitud</li>
+                                        <li>Sube todos los documentos requeridos</li>
+                                        <li>Envía tu solicitud antes de la fecha límite</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>¿Cuánto tiempo tarda evaluar mi solicitud?</h4>
+                                    <button class="faq-toggle">+</button>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>El proceso de evaluación toma aproximadamente 4 a 6 semanas:</p>
+                                    <ul>
+                                        <li>Revisión Administrativa: 3-5 días</li>
+                                        <li>Análisis Socioeconómico: 10-15 días</li>
+                                        <li>Evaluación Académica: 5-7 días</li>
+                                        <li>Comité: según calendario</li>
+                                        <li>Comunicación: 2-3 días después</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>¿Qué documentos son obligatorios?</h4>
+                                    <button class="faq-toggle">+</button>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Los documentos obligatorios son:</p>
+                                    <ul>
+                                        <li>Identificación oficial vigente</li>
+                                        <li>Constancia de estudios</li>
+                                        <li>Historial académico (Kardex)</li>
+                                        <li>Comprobante de domicilio</li>
+                                        <li>Fotografía tamaño infantil</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>¿Puedo apelar si me rechazan?</h4>
+                                    <button class="faq-toggle">+</button>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Sí, tienes 5 días hábiles a partir de la notificación para presentar una apelación. Debes proporcionar evidencia o argumentos adicionales que respalden tu caso.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>¿Qué pasa si no envío mis documentos a tiempo?</h4>
+                                    <button class="faq-toggle">+</button>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Si no envías tus documentos en la fecha límite, tu solicitud será rechazada. Sin embargo, podrás volver a solicitar en la próxima convocatoria.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Contacto</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="contact-options">
+                            <div class="contact-card">
+                                <div class="contact-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">📧</div>
+                                <h4>Correo Electrónico</h4>
+                                <p>becas@universidad.edu</p>
+                                <p class="text-muted">Respuesta en 24-48 horas</p>
+                            </div>
+
+                            <div class="contact-card">
+                                <div class="contact-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">📞</div>
+                                <h4>Teléfono</h4>
+                                <p>(555) 000-0000 ext. 123</p>
+                                <p class="text-muted">Lun-Vie 9:00 AM - 5:00 PM</p>
+                            </div>
+
+                            <div class="contact-card">
+                                <div class="contact-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">🏢</div>
+                                <h4>Oficina de Becas</h4>
+                                <p>Edificio Administrativo, 2do piso</p>
+                                <p class="text-muted">Lun-Vie 9:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="sincronizador.js"></script>
+    <script src="aspirante.js"></script>
+</body>
+</html>

@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Becas - Panel Administrativo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1 class="logo">Sistema de Becas</h1>
+        </div>
+        <div class="header-center">
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input type="text" placeholder="Buscar estudiantes, solicitudes... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="btn-icon" title="Notificaciones">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 6.5a5 5 0 1 0-10 0c0 5-2 7-2 7h14s-2-2-2-7zM11.5 17a1.5 1.5 0 0 1-3 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span class="badge">3</span>
+            </button>
+            <div class="user-menu">
+                <span class="user-name">Admin</span>
+                <button class="btn btn-secondary btn-sm" onclick="cerrarSesion()" style="margin-left: 10px;">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Principal</span>
+                    <a href="#" class="nav-item active" data-view="dashboard">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Gestión de Becas</span>
+                    <a href="#" class="nav-item" data-view="convocatoria">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Convocatoria</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="solicitudes">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M6 2h8l4 4v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h3z" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Solicitudes</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="socioeconomico">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M3 17v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Análisis Socioeconómico</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="academico">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M2 7l8-4 8 4-8 4-8-4z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M2 12l8 4 8-4M2 17l8 4 8-4" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Evaluación Académica</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="administrativo">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Revisión Administrativa</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="comite">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="7" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="13" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M3 15v-1a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1M12 15v-1a3 3 0 0 1 3-3h2" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Comité de Becas</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="comunicacion">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M3 8l7-5 7 5v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M7 17v-6h6v6" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Comunicación</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="formalizacion">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M7 10h6M7 14h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Formalización</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="seguimiento">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M10 6v4l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Seguimiento</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="renovacion">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M17 10a7 7 0 1 1-2-4.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M17 4v6h-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Renovación</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="archivo">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 4h12v3H4zM4 7v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M8 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Archivo</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Sistema</span>
+                    <a href="#" class="nav-item" data-view="reportes">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M6 14v3M10 11v6M14 8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Reportes</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="configuracion">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M10 1v2m0 14v2M3.93 3.93l1.41 1.41m9.9 9.9l1.41 1.41M1 10h2m14 0h2M3.93 16.07l1.41-1.41m9.9-9.9l1.41-1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Configuración</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="view active">
+                <div class="view-header">
+                    <div>
+                        <h2>Dashboard Administrativo</h2>
+                        <p class="text-muted">Resumen general del sistema de becas</p>
+                    </div>
+                    <!-- Added quarter filter to dashboard -->
+                    <div class="header-actions">
+                        <select class="select-sm" id="dashboardQuarterFilter">
+                            <option value="all">Todos los cuatrimestres</option>
+                            <option value="2024-3">2024-3 (Sep-Dic)</option>
+                            <option value="2024-2">2024-2 (May-Ago)</option>
+                            <option value="2024-1" selected>2024-1 (Ene-Abr)</option>
+                            <option value="2023-3">2023-3 (Sep-Dic)</option>
+                            <option value="2023-2">2023-2 (May-Ago)</option>
+                        </select>
+                        <button class="btn btn-primary">Generar Reporte</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Solicitudes Activas</div>
+                            <div class="stat-value">156</div>
+                            <div class="stat-change positive">+12% vs mes anterior</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Becas Otorgadas</div>
+                            <div class="stat-value">189</div>
+                            <div class="stat-change positive">+8% vs mes anterior</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">En Evaluación</div>
+                            <div class="stat-value">58</div>
+                            <div class="stat-change">Pendientes de revisión</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Presupuesto Asignado</div>
+                            <div class="stat-value">$2.4M</div>
+                            <div class="stat-change">68% del total disponible</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Solicitudes por Estado</h3>
+                            <select class="select-sm">
+                                <option>Último mes</option>
+                                <option>Último trimestre</option>
+                                <option>Último año</option>
+                            </select>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Actividad Reciente</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">✓</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Beca aprobada</div>
+                                        <div class="activity-description">María González - Beca Académica 100%</div>
+                                        <div class="activity-time">Hace 5 minutos</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">⏱</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Nueva solicitud</div>
+                                        <div class="activity-description">Carlos Ramírez - Beca Socioeconómica</div>
+                                        <div class="activity-time">Hace 15 minutos</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">📄</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Informe completado</div>
+                                        <div class="activity-description">Análisis socioeconómico - Ana Martínez</div>
+                                        <div class="activity-time">Hace 1 hora</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">👥</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Sesión de comité</div>
+                                        <div class="activity-description">Revisión de 12 casos pendientes</div>
+                                        <div class="activity-time">Hace 2 horas</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Solicitudes Recientes</h3>
+                        <button class="btn btn-secondary">Ver Todas</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Estudiante</th>
+                                        <th>Tipo de Beca</th>
+                                        <th>Fecha</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#2024-156</td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>María González</span>
+                                            </div>
+                                        </td>
+                                        <td>Académica</td>
+                                        <td>15 Ene 2024</td>
+                                        <td><span class="badge badge-success">Aprobada</span></td>
+                                        <td>
+                                            <button class="btn-icon" title="Ver detalles">👁</button>
+                                            <button class="btn-icon" title="Editar">✏️</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#2024-155</td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Carlos Ramírez</span>
+                                            </div>
+                                        </td>
+                                        <td>Socioeconómica</td>
+                                        <td>15 Ene 2024</td>
+                                        <td><span class="badge badge-warning">En Evaluación</span></td>
+                                        <td>
+                                            <button class="btn-icon" title="Ver detalles">👁</button>
+                                            <button class="btn-icon" title="Editar">✏️</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#2024-154</td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Ana Martínez</span>
+                                            </div>
+                                        </td>
+                                        <td>Deportiva</td>
+                                        <td>14 Ene 2024</td>
+                                        <td><span class="badge badge-info">Pendiente</span></td>
+                                        <td>
+                                            <button class="btn-icon" title="Ver detalles">👁</button>
+                                            <button class="btn-icon" title="Editar">✏️</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Convocatoria View -->
+            <div id="convocatoria-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Convocatoria y Difusión</h2>
+                        <p class="text-muted">Gestión de convocatorias de becas</p>
+                    </div>
+                    <button class="btn btn-primary">Nueva Convocatoria</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Convocatorias Activas</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="convocatoria-grid">
+                            <div class="convocatoria-card">
+                                <div class="convocatoria-header">
+                                    <h4>Becas Académicas 2024-1</h4>
+                                    <span class="badge badge-success">Activa</span>
+                                </div>
+                                <div class="convocatoria-body">
+                                    <div class="info-row">
+                                        <span class="label">Fecha inicio:</span>
+                                        <span>01 Ene 2024</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Fecha cierre:</span>
+                                        <span>31 Ene 2024</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Solicitudes:</span>
+                                        <span>89 recibidas</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Presupuesto:</span>
+                                        <span>$500,000</span>
+                                    </div>
+                                </div>
+                                <div class="convocatoria-footer">
+                                    <button class="btn btn-secondary btn-sm">Ver Detalles</button>
+                                    <button class="btn btn-secondary btn-sm">Editar</button>
+                                    <button class="btn btn-secondary btn-sm">Publicar</button>
+                                </div>
+                            </div>
+
+                            <div class="convocatoria-card">
+                                <div class="convocatoria-header">
+                                    <h4>Becas Socioeconómicas 2024-1</h4>
+                                    <span class="badge badge-success">Activa</span>
+                                </div>
+                                <div class="convocatoria-body">
+                                    <div class="info-row">
+                                        <span class="label">Fecha inicio:</span>
+                                        <span>01 Ene 2024</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Fecha cierre:</span>
+                                        <span>31 Ene 2024</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Solicitudes:</span>
+                                        <span>67 recibidas</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Presupuesto:</span>
+                                        <span>$800,000</span>
+                                    </div>
+                                </div>
+                                <div class="convocatoria-footer">
+                                    <button class="btn btn-secondary btn-sm">Ver Detalles</button>
+                                    <button class="btn btn-secondary btn-sm">Editar</button>
+                                    <button class="btn btn-secondary btn-sm">Publicar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Cronograma</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Publicación de Convocatoria</h4>
+                                    <p>01 Ene 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Recepción de Solicitudes</h4>
+                                    <p>01 - 31 Ene 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item active">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Evaluación de Solicitudes</h4>
+                                    <p>01 - 15 Feb 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Sesión de Comité</h4>
+                                    <p>20 Feb 2024</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Publicación de Resultados</h4>
+                                    <p>25 Feb 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solicitudes View -->
+            <div id="solicitudes-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Solicitudes de Beca</h2>
+                        <p class="text-muted">Gestión de solicitudes recibidas</p>
+                    </div>
+                </div>
+
+                <div class="filters-bar">
+                    <select class="select">
+                        <option value="">Todos los estados</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="evaluacion">En Evaluación</option>
+                        <option value="aprobada">Aprobada</option>
+                        <option value="rechazada">Rechazada</option>
+                    </select>
+                    <select class="select">
+                        <option value="">Todos los tipos</option>
+                        <option value="academica">Académica</option>
+                        <option value="socioeconomica">Socioeconómica</option>
+                        <option value="deportiva">Deportiva</option>
+                        <option value="cultural">Cultural</option>
+                    </select>
+                    <input type="date" class="input">
+                    <button class="btn btn-primary">Aplicar Filtros</button>
+                    <button class="btn btn-secondary">Limpiar</button>
+                </div>
+
+                <div class="applications-grid">
+                    <div class="application-card">
+                        <div class="application-header">
+                            <div class="user-info">
+                                <img src="/placeholder.svg?height=48&width=48" alt="María" class="avatar">
+                                <div>
+                                    <h4>María González</h4>
+                                    <p class="text-muted">ID: 2024-156</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-success">Aprobada</span>
+                        </div>
+                        <div class="application-body">
+                            <div class="info-row">
+                                <span class="label">Tipo de Beca:</span>
+                                <span>Académica</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Promedio:</span>
+                                <span>9.2</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Fecha de Solicitud:</span>
+                                <span>15 Ene 2024</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Porcentaje:</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+                        <div class="application-footer">
+                            <button class="btn btn-secondary btn-sm">Ver Expediente</button>
+                            <button class="btn-icon" title="Descargar">📥</button>
+                            <button class="btn-icon" title="Imprimir">🖨</button>
+                        </div>
+                    </div>
+
+                    <div class="application-card">
+                        <div class="application-header">
+                            <div class="user-info">
+                                <img src="/placeholder.svg?height=48&width=48" alt="Carlos" class="avatar">
+                                <div>
+                                    <h4>Carlos Ramírez</h4>
+                                    <p class="text-muted">ID: 2024-155</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-warning">En Evaluación</span>
+                        </div>
+                        <div class="application-body">
+                            <div class="info-row">
+                                <span class="label">Tipo de Beca:</span>
+                                <span>Socioeconómica</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Promedio:</span>
+                                <span>8.5</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Fecha de Solicitud:</span>
+                                <span>15 Ene 2024</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Nivel Socioeconómico:</span>
+                                <span>Bajo</span>
+                            </div>
+                        </div>
+                        <div class="application-footer">
+                            <button class="btn btn-secondary btn-sm">Ver Expediente</button>
+                            <button class="btn-icon" title="Descargar">📥</button>
+                            <button class="btn-icon" title="Imprimir">🖨</button>
+                        </div>
+                    </div>
+
+                    <div class="application-card">
+                        <div class="application-header">
+                            <div class="user-info">
+                                <img src="/placeholder.svg?height=48&width=48" alt="Ana" class="avatar">
+                                <div>
+                                    <h4>Ana Martínez</h4>
+                                    <p class="text-muted">ID: 2024-154</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-info">Pendiente</span>
+                        </div>
+                        <div class="application-body">
+                            <div class="info-row">
+                                <span class="label">Tipo de Beca:</span>
+                                <span>Deportiva</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Promedio:</span>
+                                <span>8.8</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Fecha de Solicitud:</span>
+                                <span>14 Ene 2024</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Deporte:</span>
+                                <span>Atletismo</span>
+                            </div>
+                        </div>
+                        <div class="application-footer">
+                            <button class="btn btn-secondary btn-sm">Ver Expediente</button>
+                            <button class="btn-icon" title="Descargar">📥</button>
+                            <button class="btn-icon" title="Imprimir">🖨</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Análisis Socioeconómico View -->
+            <div id="socioeconomico-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Análisis Socioeconómico</h2>
+                        <p class="text-muted">Evaluación de la situación socioeconómica de los solicitantes</p>
+                    </div>
+                    <button class="btn btn-primary">Nuevo Informe</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Casos Pendientes de Análisis</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <th>Fecha Solicitud</th>
+                                        <th>Trabajador Social</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Carlos Ramírez</span>
+                                            </div>
+                                        </td>
+                                        <td>15 Ene 2024</td>
+                                        <td>Lic. Patricia López</td>
+                                        <td><span class="badge badge-warning">En Proceso</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Iniciar Análisis</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Luis Fernández</span>
+                                            </div>
+                                        </td>
+                                        <td>14 Ene 2024</td>
+                                        <td>Lic. Roberto Sánchez</td>
+                                        <td><span class="badge badge-info">Pendiente</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Asignar</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Herramientas de Evaluación</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <h4>Encuesta Socioeconómica</h4>
+                                <p>Formulario estandarizado para recolección de datos</p>
+                                <button class="btn btn-secondary btn-sm">Aplicar</button>
+                            </div>
+                            <div class="tool-card">
+                                <h4>Visita Domiciliaria</h4>
+                                <p>Programar y registrar visitas al hogar del estudiante</p>
+                                <button class="btn btn-secondary btn-sm">Programar</button>
+                            </div>
+                            <div class="tool-card">
+                                <h4>Cálculo de Nivel Socioeconómico</h4>
+                                <p>Herramienta automática de cálculo basada en datos</p>
+                                <button class="btn btn-secondary btn-sm">Calcular</button>
+                            </div>
+                            <div class="tool-card">
+                                <h4>Generador de Informes</h4>
+                                <p>Crear informe socioeconómico completo</p>
+                                <button class="btn btn-secondary btn-sm">Generar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evaluación Académica View -->
+            <div id="academico-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Evaluación Académica</h2>
+                        <p class="text-muted">Validación del desempeño académico</p>
+                    </div>
+                    <!-- Added quarter filter to academic evaluation -->
+                    <select class="select-sm" id="academicQuarterFilter">
+                        <option value="all">Todos los cuatrimestres</option>
+                        <option value="2024-3">2024-3 (Sep-Dic)</option>
+                        <option value="2024-2">2024-2 (May-Ago)</option>
+                        <option value="2024-1" selected>2024-1 (Ene-Abr)</option>
+                        <option value="2023-3">2023-3 (Sep-Dic)</option>
+                        <option value="2023-2">2023-2 (May-Ago)</option>
+                    </select>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Estudiantes en Evaluación</h3>
+                        <!-- Added comparison view toggle -->
+                        <div class="filters-inline">
+                            <button class="btn btn-secondary btn-sm" id="compareQuartersBtn">Comparar Cuatrimestres</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <!-- Added quarter column -->
+                                        <th>Cuatrimestre</th>
+                                        <th>Promedio</th>
+                                        <th>Créditos</th>
+                                        <th>Materias Aprobadas</th>
+                                        <th>Sanciones</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>María González</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-info">2024-1</span></td>
+                                        <td><span class="badge badge-success">9.2</span></td>
+                                        <td>45/48</td>
+                                        <td>15/16</td>
+                                        <td><span class="badge badge-success">Ninguna</span></td>
+                                        <td><span class="badge badge-success">Aprobado</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Ver Historial</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Carlos Ramírez</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-info">2024-1</span></td>
+                                        <td><span class="badge badge-warning">8.5</span></td>
+                                        <td>42/48</td>
+                                        <td>14/16</td>
+                                        <td><span class="badge badge-success">Ninguna</span></td>
+                                        <td><span class="badge badge-warning">En Revisión</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Ver Historial</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Added quarter comparison modal -->
+                <div id="quarterComparisonModal" class="modal" style="display: none;">
+                    <div class="modal-content" style="max-width: 900px;">
+                        <div class="modal-header">
+                            <h3>Comparación de Desempeño por Cuatrimestre</h3>
+                            <button class="modal-close" onclick="document.getElementById('quarterComparisonModal').style.display='none'">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="comparison-filters">
+                                <select class="select-sm">
+                                    <option>María González</option>
+                                    <option>Carlos Ramírez</option>
+                                </select>
+                                <button class="btn btn-primary btn-sm">Comparar</button>
+                            </div>
+                            <div class="comparison-grid">
+                                <div class="comparison-card">
+                                    <h4>2024-1 (Ene-Abr)</h4>
+                                    <div class="comparison-stats">
+                                        <div class="stat-item">
+                                            <span class="label">Promedio:</span>
+                                            <span class="value badge badge-success">9.2</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="label">Créditos:</span>
+                                            <span class="value">18</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="label">Aprobadas:</span>
+                                            <span class="value">6/6</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="comparison-card">
+                                    <h4>2023-3 (Sep-Dic)</h4>
+                                    <div class="comparison-stats">
+                                        <div class="stat-item">
+                                            <span class="label">Promedio:</span>
+                                            <span class="value badge badge-success">9.0</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="label">Créditos:</span>
+                                            <span class="value">18</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="label">Aprobadas:</span>
+                                            <span class="value">6/6</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="comparison-card">
+                                    <h4>2023-2 (May-Ago)</h4>
+                                    <div class="comparison-stats">
+                                        <div class="stat-item">
+                                            <span class="label">Promedio:</span>
+                                            <span class="value badge badge-success">8.8</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="label">Créditos:</span>
+                                            <span class="value">15</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="label">Aprobadas:</span>
+                                            <span class="value">5/5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="trend-analysis">
+                                <h4>Análisis de Tendencia</h4>
+                                <p class="trend-positive">📈 Tendencia positiva: El promedio ha mejorado consistentemente en los últimos 3 cuatrimestres (+0.4 puntos)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Requisitos Académicos</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="requirements-list">
+                            <div class="requirement-item">
+                                <div class="requirement-icon">✓</div>
+                                <div class="requirement-content">
+                                    <h4>Promedio Mínimo</h4>
+                                    <p>8.0 para becas académicas, 7.5 para socioeconómicas</p>
+                                </div>
+                            </div>
+                            <div class="requirement-item">
+                                <div class="requirement-icon">✓</div>
+                                <div class="requirement-content">
+                                    <h4>Carga Académica</h4>
+                                    <p>Mínimo 12 créditos por semestre</p>
+                                </div>
+                            </div>
+                            <div class="requirement-item">
+                                <div class="requirement-icon">✓</div>
+                                <div class="requirement-content">
+                                    <h4>Materias Aprobadas</h4>
+                                    <p>Al menos 80% de materias cursadas</p>
+                                </div>
+                            </div>
+                            <div class="requirement-item">
+                                <div class="requirement-icon">✓</div>
+                                <div class="requirement-content">
+                                    <h4>Sin Sanciones</h4>
+                                    <p>No tener sanciones disciplinarias activas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comité de Becas View -->
+            <div id="comite-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Comité de Becas</h2>
+                        <p class="text-muted">Sesiones y resoluciones del comité</p>
+                    </div>
+                    <button class="btn btn-primary">Nueva Sesión</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Próxima Sesión</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="session-info">
+                            <div class="session-date">
+                                <div class="date-box">
+                                    <div class="date-day">20</div>
+                                    <div class="date-month">FEB</div>
+                                </div>
+                                <div class="session-details">
+                                    <h4>Sesión Ordinaria - Febrero 2024</h4>
+                                    <p>10:00 AM - Sala de Juntas</p>
+                                    <p>12 casos a revisar</p>
+                                </div>
+                            </div>
+                            <div class="session-actions">
+                                <button class="btn btn-primary">Ver Agenda</button>
+                                <button class="btn btn-secondary">Enviar Convocatoria</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Casos para Revisión</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Caso</th>
+                                        <th>Estudiante</th>
+                                        <th>Tipo</th>
+                                        <th>Informe Socioeconómico</th>
+                                        <th>Evaluación Académica</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#2024-155</td>
+                                        <td>Carlos Ramírez</td>
+                                        <td>Socioeconómica</td>
+                                        <td><span class="badge badge-success">Completo</span></td>
+                                        <td><span class="badge badge-success">Aprobado</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Ver Expediente</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#2024-154</td>
+                                        <td>Ana Martínez</td>
+                                        <td>Deportiva</td>
+                                        <td><span class="badge badge-warning">Pendiente</span></td>
+                                        <td><span class="badge badge-success">Aprobado</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Ver Expediente</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Historial de Sesiones</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="sessions-list">
+                            <div class="session-item">
+                                <div class="session-date-small">15 ENE 2024</div>
+                                <div class="session-info-small">
+                                    <h4>Sesión Ordinaria - Enero 2024</h4>
+                                    <p>15 casos revisados - 12 aprobados, 3 rechazados</p>
+                                </div>
+                                <button class="btn btn-secondary btn-sm">Ver Acta</button>
+                            </div>
+                            <div class="session-item">
+                                <div class="session-date-small">10 DIC 2023</div>
+                                <div class="session-info-small">
+                                    <h4>Sesión Ordinaria - Diciembre 2023</h4>
+                                    <p>18 casos revisados - 14 aprobados, 4 rechazados</p>
+                                </div>
+                                <button class="btn btn-secondary btn-sm">Ver Acta</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seguimiento View -->
+            <div id="seguimiento-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Seguimiento y Control</h2>
+                        <p class="text-muted">Monitoreo de becados activos</p>
+                    </div>
+                    <!-- Added quarter filter to monitoring -->
+                    <select class="select-sm" id="monitoringQuarterFilter">
+                        <option value="current">Cuatrimestre actual (2024-1)</option>
+                        <option value="2024-3">2024-3 (Sep-Dic)</option>
+                        <option value="2024-2">2024-2 (May-Ago)</option>
+                        <option value="2024-1">2024-1 (Ene-Abr)</option>
+                        <option value="2023-3">2023-3 (Sep-Dic)</option>
+                        <option value="all">Histórico completo</option>
+                    </select>
+                </div>
+
+                <!-- Added quarter statistics -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Estadísticas del Cuatrimestre 2024-1</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="quarter-stats-grid">
+                            <div class="quarter-stat">
+                                <div class="stat-label">Promedio General</div>
+                                <div class="stat-value">8.7</div>
+                                <div class="stat-change positive">+0.3 vs cuatrimestre anterior</div>
+                            </div>
+                            <div class="quarter-stat">
+                                <div class="stat-label">Tasa de Aprobación</div>
+                                <div class="stat-value">94%</div>
+                                <div class="stat-change positive">+2% vs cuatrimestre anterior</div>
+                            </div>
+                            <div class="quarter-stat">
+                                <div class="stat-label">Deserción</div>
+                                <div class="stat-value">3%</div>
+                                <div class="stat-change positive">-1% vs cuatrimestre anterior</div>
+                            </div>
+                            <div class="quarter-stat">
+                                <div class="stat-label">Becas Suspendidas</div>
+                                <div class="stat-value">5</div>
+                                <div class="stat-change">2.6% del total</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Becados Activos</div>
+                            <div class="stat-value">189</div>
+                            <div class="stat-change">Cumpliendo requisitos</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 9v4m0 4h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">En Riesgo</div>
+                            <div class="stat-value">12</div>
+                            <div class="stat-change">Requieren atención</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Suspendidos</div>
+                            <div class="stat-value">5</div>
+                            <div class="stat-change">Este semestre</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Desembolsado</div>
+                            <div class="stat-value">$1.8M</div>
+                            <div class="stat-change">Este semestre</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Alertas de Seguimiento</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="alerts-list">
+                            <div class="alert-item alert-warning">
+                                <div class="alert-icon">⚠️</div>
+                                <div class="alert-content">
+                                    <h4>Promedio Bajo</h4>
+                                    <p>Luis Fernández - Promedio 7.8 (mínimo requerido: 8.0)</p>
+                                    <span class="alert-time">Hace 2 días</span>
+                                </div>
+                                <button class="btn btn-secondary btn-sm">Revisar</button>
+                            </div>
+                            <div class="alert-item alert-danger">
+                                <div class="alert-icon">🚨</div>
+                                <div class="alert-content">
+                                    <h4>Inasistencias</h4>
+                                    <p>Pedro Sánchez - 5 faltas sin justificar</p>
+                                    <span class="alert-time">Hace 1 día</span>
+                                </div>
+                                <button class="btn btn-secondary btn-sm">Revisar</button>
+                            </div>
+                            <div class="alert-item alert-info">
+                                <div class="alert-icon">ℹ️</div>
+                                <div class="alert-content">
+                                    <h4>Revisión Semestral</h4>
+                                    <p>23 becados requieren revisión de notas</p>
+                                    <span class="alert-time">Hoy</span>
+                                </div>
+                                <button class="btn btn-secondary btn-sm">Ver Lista</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Becados Activos</h3>
+                        <div class="filters-inline">
+                            <select class="select-sm">
+                                <option>Todos</option>
+                                <option>En riesgo</option>
+                                <option>Cumpliendo</option>
+                            </select>
+                            <!-- Added quarter history button -->
+                            <button class="btn btn-secondary btn-sm" id="viewQuarterHistoryBtn">Ver Historial por Cuatrimestre</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <th>Tipo Beca</th>
+                                        <!-- Added quarter column -->
+                                        <th>Cuatrimestre</th>
+                                        <th>Promedio Actual</th>
+                                        <th>Asistencia</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>María González</span>
+                                            </div>
+                                        </td>
+                                        <td>Académica 100%</td>
+                                        <td><span class="badge badge-info">2024-1</span></td>
+                                        <td><span class="badge badge-success">9.2</span></td>
+                                        <td><span class="badge badge-success">98%</span></td>
+                                        <td><span class="badge badge-success">Cumpliendo</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Ver Detalle</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Luis Fernández</span>
+                                            </div>
+                                        </td>
+                                        <td>Socioeconómica 75%</td>
+                                        <td><span class="badge badge-info">2024-1</span></td>
+                                        <td><span class="badge badge-warning">7.8</span></td>
+                                        <td><span class="badge badge-success">95%</span></td>
+                                        <td><span class="badge badge-warning">En Riesgo</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Ver Detalle</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Renovación View -->
+            <div id="renovacion-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Renovación de Becas</h2>
+                        <p class="text-muted">Gestión de renovaciones, suspensiones y retiros</p>
+                    </div>
+                    <!-- Added quarter filter for renewals -->
+                    <select class="select-sm" id="renewalQuarterFilter">
+                        <option value="2024-2">Renovaciones para 2024-2</option>
+                        <option value="2024-1">Renovaciones para 2024-1</option>
+                        <option value="2023-3">Renovaciones para 2023-3</option>
+                    </select>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Solicitudes de Renovación</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <th>Beca Actual</th>
+                                        <!-- Added quarter performance columns -->
+                                        <th>Cuatrimestre Anterior</th>
+                                        <th>Promedio Actual</th>
+                                        <th>Tendencia</th>
+                                        <th>Situación Socioeconómica</th>
+                                        <th>Recomendación</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>María González</span>
+                                            </div>
+                                        </td>
+                                        <td>Académica 100%</td>
+                                        <td><span class="badge badge-success">9.0</span></td>
+                                        <td><span class="badge badge-success">9.2</span></td>
+                                        <td><span class="trend-indicator positive">📈 +0.2</span></td>
+                                        <td><span class="badge badge-success">Sin cambios</span></td>
+                                        <td><span class="badge badge-success">Renovar 100%</span></td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm">Aprobar</button>
+                                            <button class="btn btn-secondary btn-sm">Ver Historial</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Luis Fernández</span>
+                                            </div>
+                                        </td>
+                                        <td>Socioeconómica 75%</td>
+                                        <td><span class="badge badge-success">8.2</span></td>
+                                        <td><span class="badge badge-warning">7.8</span></td>
+                                        <td><span class="trend-indicator negative">📉 -0.4</span></td>
+                                        <td><span class="badge badge-info">Mejoró</span></td>
+                                        <td><span class="badge badge-warning">Revisar</span></td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm">Aprobar</button>
+                                            <button class="btn btn-secondary btn-sm">Ver Historial</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Added quarter performance analysis -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Análisis de Desempeño por Cuatrimestre</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="performance-chart">
+                            <canvas id="quarterPerformanceChart" width="800" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reportes View -->
+            <div id="reportes-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Reportes y Estadísticas</h2>
+                        <p class="text-muted">Análisis y reportes del sistema</p>
+                    </div>
+                    <!-- Added quarter filter for reports -->
+                    <div class="header-actions">
+                        <select class="select-sm" id="reportsQuarterFilter">
+                            <option value="all">Todos los cuatrimestres</option>
+                            <option value="2024-1">2024-1 (Ene-Abr)</option>
+                            <option value="2023-3">2023-3 (Sep-Dic)</option>
+                            <option value="2023-2">2023-2 (May-Ago)</option>
+                            <option value="compare">Comparar cuatrimestres</option>
+                        </select>
+                        <button class="btn btn-primary">Generar Reporte</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Reportes Disponibles</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="reports-grid">
+                            <div class="report-card">
+                                <div class="report-icon">📊</div>
+                                <h4>Reporte de Becas Otorgadas</h4>
+                                <p>Número y tipos de becas por cuatrimestre</p>
+                                <!-- Added quarter selection -->
+                                <select class="select-sm" style="margin: 10px 0;">
+                                    <option>Cuatrimestre actual</option>
+                                    <option>Último año</option>
+                                    <option>Comparativo</option>
+                                </select>
+                                <button class="btn btn-secondary btn-sm">Generar</button>
+                            </div>
+                            <div class="report-card">
+                                <div class="report-icon">💰</div>
+                                <h4>Reporte Financiero</h4>
+                                <p>Montos desembolsados por cuatrimestre</p>
+                                <select class="select-sm" style="margin: 10px 0;">
+                                    <option>Cuatrimestre actual</option>
+                                    <option>Último año</option>
+                                    <option>Comparativo</option>
+                                </select>
+                                <button class="btn btn-secondary btn-sm">Generar</button>
+                            </div>
+                            <div class="report-card">
+                                <div class="report-icon">👥</div>
+                                <h4>Perfil Socioeconómico</h4>
+                                <p>Análisis de perfiles por cuatrimestre</p>
+                                <select class="select-sm" style="margin: 10px 0;">
+                                    <option>Cuatrimestre actual</option>
+                                    <option>Último año</option>
+                                    <option>Comparativo</option>
+                                </select>
+                                <button class="btn btn-secondary btn-sm">Generar</button>
+                            </div>
+                            <div class="report-card">
+                                <div class="report-icon">📈</div>
+                                <h4>Desempeño Académico</h4>
+                                <p>Promedios y rendimiento por cuatrimestre</p>
+                                <select class="select-sm" style="margin: 10px 0;">
+                                    <option>Cuatrimestre actual</option>
+                                    <option>Último año</option>
+                                    <option>Comparativo</option>
+                                </select>
+                                <button class="btn btn-secondary btn-sm">Generar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other views placeholders -->
+            <div id="administrativo-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Revisión Administrativa</h2>
+                        <p class="text-muted">Validación de requisitos administrativos</p>
+                    </div>
+                    <button class="btn btn-primary">Generar Reporte de Revisión</button>
+                </div>
+
+                <!-- Added complete administrative review functionality -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Expedientes Completos</div>
+                            <div class="stat-value">142</div>
+                            <div class="stat-change positive">91% del total</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 9v4m0 4h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Documentación Pendiente</div>
+                            <div class="stat-value">14</div>
+                            <div class="stat-change">Requieren seguimiento</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Becas Incompatibles</div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-change">Detectadas</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Dentro de Plazo</div>
+                            <div class="stat-value">138</div>
+                            <div class="stat-change">88% del total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Validación de Requisitos</h3>
+                        <div class="filters-inline">
+                            <select class="select-sm">
+                                <option>Todos los estados</option>
+                                <option>Completos</option>
+                                <option>Pendientes</option>
+                                <option>Con observaciones</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <th>Tipo Beca</th>
+                                        <th>Documentación</th>
+                                        <th>Becas Previas</th>
+                                        <th>Fecha Límite</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>María González</span>
+                                            </div>
+                                        </td>
+                                        <td>Académica</td>
+                                        <td><span class="badge badge-success">Completa</span></td>
+                                        <td><span class="badge badge-success">Sin conflictos</span></td>
+                                        <td>31 Ene 2024</td>
+                                        <td><span class="badge badge-success">Aprobado</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Ver Expediente</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Carlos Ramírez</span>
+                                            </div>
+                                        </td>
+                                        <td>Socioeconómica</td>
+                                        <td><span class="badge badge-warning">Incompleta</span></td>
+                                        <td><span class="badge badge-success">Sin conflictos</span></td>
+                                        <td>31 Ene 2024</td>
+                                        <td><span class="badge badge-warning">Pendiente</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Solicitar Docs</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Luis Fernández</span>
+                                            </div>
+                                        </td>
+                                        <td>Deportiva</td>
+                                        <td><span class="badge badge-success">Completa</span></td>
+                                        <td><span class="badge badge-danger">Beca activa</span></td>
+                                        <td>31 Ene 2024</td>
+                                        <td><span class="badge badge-danger">Incompatible</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Revisar</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Checklist de Validación</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="validation-checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check1" checked>
+                                <label for="check1">
+                                    <h4>Verificar documentación completa</h4>
+                                    <p>Todos los documentos requeridos están presentes y legibles</p>
+                                </label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check2" checked>
+                                <label for="check2">
+                                    <h4>Validar fechas de solicitud</h4>
+                                    <p>La solicitud fue presentada dentro del plazo establecido</p>
+                                </label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check3">
+                                <label for="check3">
+                                    <h4>Verificar becas incompatibles</h4>
+                                    <p>El estudiante no tiene otra beca que genere conflicto</p>
+                                </label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check4" checked>
+                                <label for="check4">
+                                    <h4>Confirmar cumplimiento de requisitos</h4>
+                                    <p>Todos los requisitos del reglamento están cumplidos</p>
+                                </label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check5">
+                                <label for="check5">
+                                    <h4>Consolidar expediente</h4>
+                                    <p>Toda la documentación está organizada y archivada</p>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comunicación de Resultados View -->
+            <div id="comunicacion-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Comunicación de Resultados</h2>
+                        <p class="text-muted">Notificaciones y comunicados a estudiantes</p>
+                    </div>
+                    <button class="btn btn-primary">Nueva Comunicación</button>
+                </div>
+
+                <!-- Added complete communication functionality -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 8l7-5 7 5v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Notificaciones Enviadas</div>
+                            <div class="stat-value">156</div>
+                            <div class="stat-change positive">Este mes</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Tasa de Apertura</div>
+                            <div class="stat-value">94%</div>
+                            <div class="stat-change positive">+5% vs mes anterior</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Pendientes de Envío</div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-change">Programadas</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Respuestas Recibidas</div>
+                            <div class="stat-value">23</div>
+                            <div class="stat-change">Requieren atención</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Plantillas de Comunicación</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="templates-grid">
+                            <div class="template-card">
+                                <div class="template-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">✓</div>
+                                <h4>Beca Aprobada</h4>
+                                <p>Notificación de aprobación con detalles del porcentaje y vigencia</p>
+                                <button class="btn btn-secondary btn-sm">Usar Plantilla</button>
+                            </div>
+                            <div class="template-card">
+                                <div class="template-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">✗</div>
+                                <h4>Beca Denegada</h4>
+                                <p>Notificación de rechazo con motivos y opciones de apelación</p>
+                                <button class="btn btn-secondary btn-sm">Usar Plantilla</button>
+                            </div>
+                            <div class="template-card">
+                                <div class="template-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">📄</div>
+                                <h4>Documentos Pendientes</h4>
+                                <p>Solicitud de documentación faltante con fecha límite</p>
+                                <button class="btn btn-secondary btn-sm">Usar Plantilla</button>
+                            </div>
+                            <div class="template-card">
+                                <div class="template-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">📢</div>
+                                <h4>Convocatoria Abierta</h4>
+                                <p>Anuncio de nueva convocatoria con fechas y requisitos</p>
+                                <button class="btn btn-secondary btn-sm">Usar Plantilla</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Historial de Comunicaciones</h3>
+                        <div class="filters-inline">
+                            <select class="select-sm">
+                                <option>Todas</option>
+                                <option>Aprobaciones</option>
+                                <option>Rechazos</option>
+                                <option>Solicitudes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Destinatario</th>
+                                        <th>Tipo</th>
+                                        <th>Asunto</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>15 Ene 2024</td>
+                                        <td>María González</td>
+                                        <td><span class="badge badge-success">Aprobación</span></td>
+                                        <td>Beca Académica Aprobada - 100%</td>
+                                        <td><span class="badge badge-success">Entregado</span></td>
+                                        <td>
+                                            <button class="btn-icon" title="Ver">👁</button>
+                                            <button class="btn-icon" title="Reenviar">📧</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>15 Ene 2024</td>
+                                        <td>Carlos Ramírez</td>
+                                        <td><span class="badge badge-warning">Solicitud</span></td>
+                                        <td>Documentos Pendientes</td>
+                                        <td><span class="badge badge-info">Leído</span></td>
+                                        <td>
+                                            <button class="btn-icon" title="Ver">👁</button>
+                                            <button class="btn-icon" title="Reenviar">📧</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>14 Ene 2024</td>
+                                        <td>Ana Martínez</td>
+                                        <td><span class="badge badge-danger">Rechazo</span></td>
+                                        <td>Beca Denegada - Opción de Apelación</td>
+                                        <td><span class="badge badge-success">Entregado</span></td>
+                                        <td>
+                                            <button class="btn-icon" title="Ver">👁</button>
+                                            <button class="btn-icon" title="Reenviar">📧</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Proceso de Apelación</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="appeals-list">
+                            <div class="appeal-item">
+                                <div class="appeal-header">
+                                    <div class="user-info">
+                                        <img src="/placeholder.svg?height=40&width=40" alt="Student" class="avatar">
+                                        <div>
+                                            <h4>Ana Martínez</h4>
+                                            <p class="text-muted">Apelación #2024-003</p>
+                                        </div>
+                                    </div>
+                                    <span class="badge badge-warning">En Revisión</span>
+                                </div>
+                                <div class="appeal-body">
+                                    <p><strong>Motivo de apelación:</strong> Solicita revisión de evaluación socioeconómica por cambio en situación familiar</p>
+                                    <p><strong>Fecha de apelación:</strong> 16 Ene 2024</p>
+                                </div>
+                                <div class="appeal-footer">
+                                    <button class="btn btn-primary btn-sm">Revisar Apelación</button>
+                                    <button class="btn btn-secondary btn-sm">Ver Expediente</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formalización View -->
+            <div id="formalizacion-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Formalización de Becas</h2>
+                        <p class="text-muted">Contratos y acuerdos de becas</p>
+                    </div>
+                    <button class="btn btn-primary">Generar Contrato</button>
+                </div>
+
+                <!-- Added complete formalization functionality -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Contratos Firmados</div>
+                            <div class="stat-value">142</div>
+                            <div class="stat-change positive">91% completado</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Pendientes de Firma</div>
+                            <div class="stat-value">14</div>
+                            <div class="stat-change">Requieren seguimiento</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Registrados en Sistema</div>
+                            <div class="stat-value">138</div>
+                            <div class="stat-change">Aplicados a contabilidad</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Monto Total Formalizado</div>
+                            <div class="stat-value">$1.8M</div>
+                            <div class="stat-change">Este período</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Contratos Pendientes de Firma</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <th>Tipo Beca</th>
+                                        <th>Porcentaje</th>
+                                        <th>Monto</th>
+                                        <th>Fecha Generación</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Carlos Ramírez</span>
+                                            </div>
+                                        </td>
+                                        <td>Socioeconómica</td>
+                                        <td>75%</td>
+                                        <td>$3,750</td>
+                                        <td>15 Ene 2024</td>
+                                        <td><span class="badge badge-warning">Pendiente</span></td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm">Enviar a Firma</button>
+                                            <button class="btn-icon" title="Ver">👁</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Luis Fernández</span>
+                                            </div>
+                                        </td>
+                                        <td>Deportiva</td>
+                                        <td>50%</td>
+                                        <td>$2,500</td>
+                                        <td>15 Ene 2024</td>
+                                        <td><span class="badge badge-info">Enviado</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Recordar</button>
+                                            <button class="btn-icon" title="Ver">👁</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Compromisos del Contrato</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="commitments-list">
+                            <div class="commitment-item">
+                                <span class="commitment-icon">📋</span>
+                                <div class="commitment-content">
+                                    <h4>Requisitos Académicos</h4>
+                                    <p>Mantener promedio mínimo según tipo de beca y cursar carga académica completa</p>
+                                </div>
+                            </div>
+                            <div class="commitment-item">
+                                <span class="commitment-icon">📊</span>
+                                <div class="commitment-content">
+                                    <h4>Reportes Periódicos</h4>
+                                    <p>Presentar reportes semestrales de desempeño académico</p>
+                                </div>
+                            </div>
+                            <div class="commitment-item">
+                                <span class="commitment-icon">🔄</span>
+                                <div class="commitment-content">
+                                    <h4>Renovación</h4>
+                                    <p>Solicitar renovación dentro de los plazos establecidos</p>
+                                </div>
+                            </div>
+                            <div class="commitment-item">
+                                <span class="commitment-icon">⚠️</span>
+                                <div class="commitment-content">
+                                    <h4>Notificación de Cambios</h4>
+                                    <p>Informar cualquier cambio en situación académica o socioeconómica</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Registro en Sistema Contable</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="accounting-integration">
+                            <div class="integration-status">
+                                <div class="status-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">✓</div>
+                                <div>
+                                    <h4>Integración Activa</h4>
+                                    <p>Conexión con sistema contable establecida</p>
+                                </div>
+                            </div>
+                            <div class="integration-actions">
+                                <button class="btn btn-primary">Sincronizar Becas</button>
+                                <button class="btn btn-secondary">Ver Log</button>
+                            </div>
+                        </div>
+                        <div class="sync-summary">
+                            <div class="sync-item">
+                                <span class="label">Última sincronización:</span>
+                                <span class="value">15 Ene 2024 - 10:30 AM</span>
+                            </div>
+                            <div class="sync-item">
+                                <span class="label">Becas sincronizadas:</span>
+                                <span class="value">138 de 142</span>
+                            </div>
+                            <div class="sync-item">
+                                <span class="label">Errores:</span>
+                                <span class="value badge badge-success">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Archivo View -->
+            <div id="archivo-view" class="view">
+                <div class="view-header">
+                    <div>
+                        <h2>Archivo de Expedientes</h2>
+                        <p class="text-muted">Expedientes cerrados y archivo histórico</p>
+                    </div>
+                    <button class="btn btn-primary">Generar Reporte Estadístico</button>
+                </div>
+
+                <!-- Added complete archive functionality -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 4h12v3H4zM4 7v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Expedientes Archivados</div>
+                            <div class="stat-value">1,247</div>
+                            <div class="stat-change">Total histórico</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Becas Completadas</div>
+                            <div class="stat-value">892</div>
+                            <div class="stat-change positive">71% tasa de éxito</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Inversión Total</div>
+                            <div class="stat-value">$12.4M</div>
+                            <div class="stat-change">Histórico</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 14v3M10 11v6M14 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Promedio General</div>
+                            <div class="stat-value">8.6</div>
+                            <div class="stat-change">Becados históricos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Búsqueda de Expedientes</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="search-filters">
+                            <input type="text" class="input" placeholder="Buscar por nombre, matrícula o ID...">
+                            <select class="select">
+                                <option>Todos los años</option>
+                                <option>2024</option>
+                                <option>2023</option>
+                                <option>2022</option>
+                                <option>2021</option>
+                            </select>
+                            <select class="select">
+                                <option>Todos los tipos</option>
+                                <option>Académica</option>
+                                <option>Socioeconómica</option>
+                                <option>Deportiva</option>
+                                <option>Cultural</option>
+                            </select>
+                            <select class="select">
+                                <option>Todos los estados</option>
+                                <option>Completada</option>
+                                <option>Suspendida</option>
+                                <option>Retirada</option>
+                            </select>
+                            <button class="btn btn-primary">Buscar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Expedientes Recientes</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Estudiante</th>
+                                        <th>Tipo Beca</th>
+                                        <th>Período</th>
+                                        <th>Estado Final</th>
+                                        <th>Fecha Cierre</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#2023-089</td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Pedro Sánchez</span>
+                                            </div>
+                                        </td>
+                                        <td>Académica</td>
+                                        <td>2023-1 a 2023-3</td>
+                                        <td><span class="badge badge-success">Completada</span></td>
+                                        <td>31 Dic 2023</td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Ver Expediente</button>
+                                            <button class="btn-icon" title="Descargar">📥</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#2023-067</td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Laura Jiménez</span>
+                                            </div>
+                                        </td>
+                                        <td>Socioeconómica</td>
+                                        <td>2023-2 a 2023-3</td>
+                                        <td><span class="badge badge-warning">Suspendida</span></td>
+                                        <td>15 Dic 2023</td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Ver Expediente</button>
+                                            <button class="btn-icon" title="Descargar">📥</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#2023-045</td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <img src="/placeholder.svg?height=32&width=32" alt="Student" class="avatar-sm">
+                                                <span>Roberto Torres</span>
+                                            </div>
+                                        </td>
+                                        <td>Deportiva</td>
+                                        <td>2023-1 a 2023-2</td>
+                                        <td><span class="badge badge-secondary">Retirada</span></td>
+                                        <td>30 Nov 2023</td>
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm">Ver Expediente</button>
+                                            <button class="btn-icon" title="Descargar">📥</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Estadísticas Históricas</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-summary">
+                            <div class="summary-section">
+                                <h4>Por Tipo de Beca</h4>
+                                <div class="summary-list">
+                                    <div class="summary-item">
+                                        <span class="label">Académicas:</span>
+                                        <span class="value">456 (37%)</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">Socioeconómicas:</span>
+                                        <span class="value">523 (42%)</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">Deportivas:</span>
+                                        <span class="value">178 (14%)</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">Culturales:</span>
+                                        <span class="value">90 (7%)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="summary-section">
+                                <h4>Por Estado Final</h4>
+                                <div class="summary-list">
+                                    <div class="summary-item">
+                                        <span class="label">Completadas:</span>
+                                        <span class="value">892 (71%)</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">Suspendidas:</span>
+                                        <span class="value">234 (19%)</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">Retiradas:</span>
+                                        <span class="value">121 (10%)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="summary-section">
+                                <h4>Inversión por Año</h4>
+                                <div class="summary-list">
+                                    <div class="summary-item">
+                                        <span class="label">2023:</span>
+                                        <span class="value">$3.2M</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">2022:</span>
+                                        <span class="value">$2.8M</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">2021:</span>
+                                        <span class="value">$2.4M</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="label">Anteriores:</span>
+                                        <span class="value">$4.0M</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Retroalimentación del Programa</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="feedback-section">
+                            <h4>Áreas de Mejora Identificadas</h4>
+                            <ul class="feedback-list">
+                                <li>Reducir tiempo de evaluación socioeconómica (actualmente 15 días promedio)</li>
+                                <li>Mejorar comunicación de requisitos a estudiantes</li>
+                                <li>Implementar sistema de alertas tempranas para becados en riesgo</li>
+                                <li>Digitalizar completamente el proceso de firma de contratos</li>
+                                <li>Ampliar cobertura de becas socioeconómicas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="configuracion-view" class="view">
+                <div class="view-header">
+                    <h2>Configuración</h2>
+                    <p class="text-muted">Ajustes del sistema</p>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <p>Contenido de configuración...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+    // Función para cerrar sesión
+    function cerrarSesion() {
+        if (confirm('¿Seguro que deseas cerrar sesión?')) {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+    }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

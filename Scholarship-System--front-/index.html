@@ -1,0 +1,263 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Becas Estudiantiles</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="landing-page">
+
+    <header class="landing-header">
+        <div class="landing-container">
+            <div class="logo-container">
+                <a href="#inicio">
+                    <img src="img/descargar.png" alt="Logo Sistema de Becas" class="logo-img">
+                </a>
+                <h1 class="landing-logo">Sistema de Becas</h1>
+            </div>
+
+            <nav class="landing-nav">
+                <a href="#inicio">Inicio</a>
+                <a href="#caracteristicas">Características</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="showRegisterModal()">Registrarse</button>
+                <button class="btn btn-primary" onclick="showLoginModal()">Iniciar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section" id="inicio">
+        <div class="landing-container hero-grid">
+            <div class="hero-content">
+                <h1 class="hero-title">Sistema de Gestión de Becas Estudiantiles</h1>
+                <p class="hero-description">Plataforma integral para la administración, solicitud y seguimiento de becas universitarias. Conectando estudiantes con oportunidades educativas.</p>
+
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="showLoginModal()">Acceder al Sistema</button>
+                    <button class="btn btn-secondary btn-lg" onclick="scrollToSection('caracteristicas')">Conocer Más</button>
+                </div>
+            </div>
+
+            <div class="hero-gallery">
+                <img src="img/Convocatoria-a-guatemaltecos-a-postularse-a-becas-Guatefuturo-20211-885x500.jpg" class="gallery-img active">
+                <img src="img/ucr_image_peer-mentor_600x300.avif" class="gallery-img">
+                <img src="img/como-conseguir-una-beca-2-1.webp" class="gallery-img">
+                <img src="img/OIP.webp" class="gallery-img">
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section" id="caracteristicas">
+        <div class="landing-container">
+            <h2 class="section-title">Características del Sistema</h2>
+            <p class="section-description">Herramientas completas para gestionar el ciclo de vida de las becas</p>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img src="img/Asistentes-Virtuales-peru.jpg" alt="Asistente Virtual" class="feature-img">
+                    </div>
+                    <h4>Asistente Virtual</h4>
+                    <p>Chatbot con IA para responder consultas frecuentes</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img src="img/R.jpg" alt="Gestión Académica" class="feature-img">
+                    </div>
+                    <h4>Gestión Completa</h4>
+                    <p>11 etapas del proceso de becas</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img src="img/OIP (1).webp" alt="Acceso Móvil" class="feature-img">
+                    </div>
+                    <h4>Acceso Móvil</h4>
+                    <p>Disponible en cualquier dispositivo</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img src="img/¿Cuales-son-los-3-pilares-de-la-seguridad-informatica-scaled.webp" alt="Seguridad" class="feature-img">
+                    </div>
+                    <h4>Seguridad</h4>
+                    <p>Protección de datos personales</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="landing-container">
+            <h2 class="section-title">Proceso de Becas</h2>
+            <p class="section-description">11 etapas para una gestión completa y transparente</p>
+
+            <div class="process-timeline">
+                <!-- Cada paso del proceso se mantiene igual que antes -->
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contacto">
+        <div class="landing-container">
+            <h2 class="section-title">¿Necesitas Ayuda?</h2>
+            <p class="section-description">Nuestro equipo está disponible para asistirte</p>
+
+            <div class="contact-card-container">
+                <div class="contact-card-3d">
+                    <div class="contact-front">
+                        <h3>Contáctanos</h3>
+                        <p>Haz clic para ver nuestros datos de contacto</p>
+                        <div class="contact-icon">💬</div>
+                    </div>
+                    <div class="contact-back">
+                        <h3>📞 Información de Contacto</h3>
+                        <ul class="contact-info">
+                            <li><strong>Correo Electrónico:</strong><br>proyectobecas@cuc.cr</li>
+                            <li><strong>Teléfono:</strong><br>(555) 123-4567</li>
+                            <li><strong>Horario de Atención:</strong><br>Lunes a Viernes: 8:00 AM - 5:00 PM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="landing-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sistema de Becas</h4>
+                    <p>Plataforma integral para la gestión de becas estudiantiles</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <a href="#inicio">Inicio</a>
+                    <a href="#caracteristicas">Características</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Términos y Condiciones</a>
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Protección de Datos</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sistema de Becas Estudiantiles. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+
+            <h2>Iniciar Sesión</h2>
+            <p class="text-muted">Accede al sistema con tus credenciales</p>
+
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Tipo de Usuario</label>
+                    <select class="input" id="userType" required>
+                        <option value="">Selecciona tu rol</option>
+                        <option value="aspirante">Aspirante a Beca</option>
+                        <option value="estudiante">Estudiante Becado</option>
+                        <option value="admin">Trabajadora Social / Administrador</option>
+                        <option value="comite">Comité de Becas</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo Electrónico o Matrícula</label>
+                    <input type="text" class="input" id="username" placeholder="usuario@universidad.edu" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" class="input" id="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember">
+                        <span>Recordar mi sesión</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+
+                <div class="form-links">
+                    <a href="#" onclick="showRecoveryModal()">¿Olvidaste tu contraseña?</a>
+                    <a href="#" onclick="showRegisterModal()">Crear cuenta nueva</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeRegisterModal()">&times;</button>
+
+            <h2>Crear Cuenta</h2>
+            <p class="text-muted">Regístrate para solicitar becas</p>
+
+            <form class="login-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Tipo de Usuario</label>
+                    <select class="input" id="registerUserType" required>
+                        <option value="">Selecciona tu rol</option>
+                        <option value="aspirante">Aspirante a Beca</option>
+                        <option value="estudiante">Estudiante Actual</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" class="input" id="registerFullName" placeholder="Juan Pérez García" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" class="input" id="registerEmail" placeholder="juan.perez@universidad.edu" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" class="input" id="registerPassword" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirmar Contraseña</label>
+                    <input type="password" class="input" id="registerPasswordConfirm" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="registerTerms" required>
+                        <span>Acepto los <a href="#" style="color: var(--accent-primary);">términos y condiciones</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Crear Cuenta</button>
+
+                <div class="form-links" style="justify-content: center; margin-top: 20px;">
+                    <span style="color: var(--text-secondary);">¿Ya tienes cuenta? 
+                        <a href="#" onclick="closeRegisterModal(); showLoginModal();">Inicia sesión</a>
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="landing-script.js"></script>
+
+</body>
+</html>
